@@ -1,0 +1,44 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{DynamicResource UiGuideWindow}" Width="625" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" Background="White" FontFamily="{DynamicResource UiFont}" Foreground="#132D41" FontSize="15">
+  <Window.Resources>
+    <Style TargetType="TextBlock">
+      <Setter Property="FontFamily" Value="{DynamicResource UiBody}"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+      <Setter Property="LineHeight" Value="25"/>
+      <Setter Property="Foreground" Value="#415B70"/>
+    </Style>
+    <Style TargetType="TextBlock" x:Key="Step" BasedOn="{StaticResource {x:Type TextBlock}}">
+      <Setter Property="FontFamily" Value="{DynamicResource UiFont}"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="FontSize" Value="17"/>
+      <Setter Property="Margin" Value="0,14,0,5"/>
+      <Setter Property="Foreground" Value="#076C63"/>
+    </Style>
+  </Window.Resources>
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Padding="26,18" Background="#122F43">
+      <TextBlock Text="{DynamicResource UiGuideHeader}" FontFamily="{DynamicResource UiFont}" Foreground="White" FontSize="23" FontWeight="SemiBold" LineHeight="32"/>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Padding="26,12" Background="#EFF4F7">
+      <Button Name="Done" Content="{DynamicResource UiDoneButton}" IsCancel="True" Width="106" HorizontalAlignment="Right"/>
+    </Border>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+      <StackPanel Margin="26,4,26,22">
+        <TextBlock Style="{StaticResource Step}" Text="{DynamicResource UiGuideOne}"/>
+        <TextBlock Text="{DynamicResource UiGuideOneText}"/>
+        <TextBlock Style="{StaticResource Step}" Text="{DynamicResource UiGuideTwo}"/>
+        <TextBlock Text="{DynamicResource UiGuideTwoText}"/>
+        <TextBlock Style="{StaticResource Step}" Text="{DynamicResource UiGuideThree}"/>
+        <TextBlock Text="{DynamicResource UiGuideThreeText}"/>
+        <TextBlock Style="{StaticResource Step}" Text="{DynamicResource UiGuideFour}"/>
+        <TextBlock Text="{DynamicResource UiGuideFourText}"/>
+        <TextBlock Margin="0,10,0,0" Text="{DynamicResource UiTune}"/>
+        <Border Background="#FFF6E4" CornerRadius="8" Padding="12,8" Margin="0,14,0,0">
+          <TextBlock Text="{DynamicResource UiSafety}" Foreground="#73501D" FontSize="14"/>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+  </DockPanel>
+</Window>

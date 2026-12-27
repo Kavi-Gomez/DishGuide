@@ -1,0 +1,67 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        Title="{DynamicResource UiMapWindow}" Width="910" Height="730" MinWidth="595" MinHeight="425"
+        FontFamily="{DynamicResource UiFont}" FontSize="15" Foreground="#102D41" Background="#EFF4F6"
+        WindowStartupLocation="CenterOwner" UseLayoutRounding="True">
+  <Window.Resources>
+    <Style TargetType="Button">
+      <Setter Property="Background" Value="White"/>
+      <Setter Property="Foreground" Value="#193B50"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="BorderBrush" Value="#C5D4DE"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border Name="Box" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}" CornerRadius="8">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="Opacity" Value="0.84"/><Setter TargetName="Box" Property="BorderBrush" Value="#51A198"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="#1E9CF3"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="Box" Property="Opacity" Value="0.65"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Box" Property="Opacity" Value="0.55"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+  <Grid Margin="18">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <StackPanel Margin="4,0,4,12">
+      <TextBlock Name="MapTitle" Text="{DynamicResource UiMapHeader}" FontWeight="SemiBold" FontSize="22"/>
+      <TextBlock Name="Instructions" FontFamily="{DynamicResource UiBody}" Margin="0,5,0,0" Foreground="#425C71" FontSize="14" TextWrapping="Wrap" Text="{DynamicResource UiMapIntro}"/>
+    </StackPanel>
+    <Grid Grid.Row="1" ClipToBounds="True">
+      <Canvas Name="Surface" Background="#D4E4E9" ClipToBounds="True" Cursor="Cross" Focusable="True" AutomationProperties.Name="{DynamicResource UiMapAccess}"/>
+      <StackPanel VerticalAlignment="Top" HorizontalAlignment="Left" Margin="12">
+        <Button Name="Plus" Content="+" Width="40" Height="40" FontSize="22" AutomationProperties.Name="{DynamicResource UiZoomIn}"/>
+        <Button Name="Minus" Content="−" Margin="0,5" Width="40" Height="40" FontSize="22" AutomationProperties.Name="{DynamicResource UiZoomOut}"/>
+        <Button Name="Home" FontFamily="Segoe MDL2 Assets" Content="&#xE80F;" Width="40" Height="40" ToolTip="{DynamicResource UiMapHome}" FontSize="21" AutomationProperties.Name="{DynamicResource UiMapHome}"/>
+      </StackPanel>
+      <Border HorizontalAlignment="Right" VerticalAlignment="Top" Background="#F5FFFFFF" CornerRadius="5" Padding="8,5" Margin="12">
+        <TextBlock Name="Level" FontSize="13"/>
+      </Border>
+      <Border HorizontalAlignment="Right" VerticalAlignment="Bottom" Background="#F5FFFFFF" Padding="6,4">
+        <TextBlock FontFamily="{DynamicResource UiBody}" FontSize="13"><Hyperlink Name="Credit">© OpenStreetMap contributors</Hyperlink></TextBlock>
+      </Border>
+      <Border Name="Banner" HorizontalAlignment="Center" VerticalAlignment="Bottom" Background="#FAFFFFFF" Margin="0,0,0,36" Padding="12,8" CornerRadius="7">
+        <StackPanel Orientation="Horizontal">
+          <TextBlock Name="MapState" MaxWidth="380" TextWrapping="Wrap" FontFamily="{DynamicResource UiBody}" Text="{DynamicResource UiLoading}" VerticalAlignment="Center"/>
+          <Button Name="Retry" Content="{DynamicResource UiRetryButton}" Margin="8,0,0,0" Padding="8,2" Visibility="Collapsed"/>
+        </StackPanel>
+      </Border>
+    </Grid>
+    <Grid Grid.Row="2" Margin="3,12,3,0">
+      <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <TextBlock Name="Selection" FontSize="13" FontWeight="SemiBold" TextWrapping="Wrap" VerticalAlignment="Center"/>
+      <StackPanel Grid.Column="1" Orientation="Horizontal">
+        <Button Content="{DynamicResource UiCancelButton}" IsCancel="True" Padding="15,9" Margin="8,0"/>
+        <Button Name="Use" BorderBrush="#087468" Content="{DynamicResource UiUseButton}" FontWeight="SemiBold" Background="#096D68" Foreground="White" Padding="20,9" IsEnabled="False"/>
+      </StackPanel>
+    </Grid>
+  </Grid>
+</Window>
